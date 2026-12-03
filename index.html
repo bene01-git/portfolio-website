@@ -1,0 +1,473 @@
+<title>Ben Euto Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Benjamin Euto's portfolio for the M.S. in Applied Human-Centered AI, Syracuse University iSchool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a graduate portfolio read by people outside AI
+   IDEA a transit map: four learning outcomes run as lines, projects are the stations they pass through
+   PICTURE the outcome map, full width under the title on the Overview
+   COLOUR white ground, near-black ink, Syracuse orange leads, blue, green and magenta for the other lines
+   TYPE Archivo wide 800 for display + Archivo for text
+   LAYOUT title across the top, map beneath at full width; on a phone the map turns so lines run downward */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5b5b5b,#a9a9a9);
+--rule:light-dark(#dcdcdc,#2e2e2e);--soft:light-dark(#f4f4f4,#181818);
+--o1:light-dark(#e35f00,#ff8a3d);--o2:light-dark(#1f4fb8,#6f9bff);--o3:light-dark(#13804f,#3fcb8a);--o4:light-dark(#a8205f,#f06aa8);
+--acc:light-dark(#c95200,#ff8a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--acc)}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:18px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 14px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-top:6px solid var(--o1);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:800;font-stretch:112%;text-decoration:none;font-size:18px;white-space:nowrap}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;font-weight:600;padding:9px 12px;border-radius:6px;font-size:15px;white-space:nowrap}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:not([aria-current=page]):hover{background:var(--soft);color:var(--ink)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band+.band{border-top:1px solid var(--rule)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch;margin-top:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink)}
+.facts div{padding:10px 12px 0 0}
+.facts b{display:block;font-size:clamp(30px,3.6vw,44px);font-stretch:112%;font-weight:800;line-height:1}
+.facts span{font-size:14px;color:var(--mute)}
+/* outcome map */
+.map{border:1px solid var(--rule);border-radius:10px;padding:18px 18px 10px;background:var(--bg)}
+.mapgrid{display:grid}
+.mapgrid .h{font-size:14px;font-weight:700;line-height:1.25;padding:0 6px 12px;text-align:center;align-self:end}
+.mapgrid .h small{display:block;font-weight:400;color:var(--mute)}
+.mapgrid .h a{text-decoration:none}
+.mapgrid .lab{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;line-height:1.2;padding-right:10px}
+.num{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:15px}
+.cell{height:64px;display:grid;place-items:center;position:relative}
+.cell::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 3px);height:6px;background:var(--c)}
+.dot{position:relative;width:26px;height:26px;border-radius:50%;background:var(--c);border:4px solid var(--bg);box-shadow:0 0 0 3px var(--c)}
+.dot.sup{width:20px;height:20px;background:var(--bg);border:4px solid var(--c);box-shadow:none}
+.mapv .cell::before{left:calc(50% - 3px);right:auto;top:0;bottom:0;width:6px;height:auto}
+.mapv .cell{height:58px}
+.mapv .h{padding-bottom:8px}
+.mapv .plab{font-size:15px;font-weight:700;line-height:1.2;display:flex;flex-direction:column;justify-content:center;padding-right:8px}
+.mapv .plab small{font-weight:400;color:var(--mute)}
+.mapv{display:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute);padding-top:10px;border-top:1px solid var(--rule);margin-top:6px}
+.key i{display:inline-block;vertical-align:-3px;margin-right:6px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.key i.sup{background:transparent;border:3px solid var(--ink)}
+/* outcomes */
+.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.out{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;padding:22px 0;border-top:3px solid var(--c)}
+.out .big{font-size:56px;font-weight:800;font-stretch:112%;line-height:.9;color:var(--c)}
+.out q{display:block;font-size:14.5px;color:var(--mute);quotes:none;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.card:hover{border-color:var(--ink);color:var(--ink)}
+.card .when{font-size:14px;color:var(--mute)}
+.card p{margin:0;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;font-weight:700;padding:3px 9px 3px 7px;border-radius:99px;border:2px solid var(--c);white-space:nowrap}
+.tag.sup{border-style:dashed;font-weight:500}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.how div{border-left:6px solid var(--c);padding-left:18px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 40px}
+.gloss dt{font-weight:800}
+.gloss dd{margin:2px 0 0;color:var(--mute);font-size:15.5px}
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 56px;padding-block:44px;border-top:1px solid var(--rule)}
+.proj:first-of-type{border-top:0}
+.side{position:sticky;top:90px;align-self:start}
+.side .kind{font-size:14px;color:var(--mute);margin:8px 0 14px}
+.side .award{display:inline-block;background:var(--o1);color:#fff;font-weight:700;font-size:13.5px;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+.side dl{margin:14px 0 0;font-size:14.5px}
+.side dt{font-weight:700;margin-top:10px}
+.side dd{margin:0;color:var(--mute)}
+.body h4{font-size:17px;margin:22px 0 6px;font-stretch:105%}
+.body h4:first-child{margin-top:0}
+.body ul{margin:0 0 14px;padding-left:20px}
+.body li{margin-bottom:6px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:14px 0 18px;counter-reset:s}
+.flow div{position:relative;padding:20px 14px 12px 0;border-top:6px solid var(--o1);font-size:14.5px;line-height:1.4}
+.flow div b{display:block;font-size:15.5px;margin-bottom:2px}
+.flow div::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--o1)}
+/* video */
+.player{display:block;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:10px;background:#000}
+/* blog */
+.post{display:grid;grid-template-columns:minmax(0,240px) minmax(0,68ch);gap:32px 64px;justify-content:start}
+.toc{position:sticky;top:90px;align-self:start;font-size:14.5px}
+.toc b{display:block;margin-bottom:8px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin-bottom:6px}
+.toc a{text-decoration:none}
+article h2{font-size:clamp(24px,2.8vw,30px);margin:44px 0 14px}
+article h2:first-of-type{margin-top:0}
+article h3{font-size:19px;margin:28px 0 8px}
+article p,article li{font-size:17px;line-height:1.7}
+article ul{padding-left:22px;margin:0 0 16px}
+article li{margin-bottom:8px}
+.meta{color:var(--mute);font-size:15px;margin:14px 0 28px}
+footer{background:var(--ink);color:var(--bg);padding-block:36px calc(36px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+footer a{color:var(--bg)}
+footer p{margin:4px 0;font-size:15px}
+footer .nm{font-size:24px;font-weight:800;font-stretch:112%}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr)}.side{position:static}.post{grid-template-columns:minmax(0,1fr)}.toc{position:static;border:1px solid var(--rule);border-radius:10px;padding:14px 16px}}
+@media(max-width:720px){.outs,.how{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-top:0;border-left:6px solid var(--o1);padding:4px 0 14px 22px}.flow div::before{top:2px;left:-14px}}
+@media(max-width:640px){.maph{display:none}.mapv{display:grid}.map{padding:14px 12px 8px}.brand{font-size:16px}nav a{padding:8px 9px;font-size:14.5px}}
+@media(prefers-reduced-motion:no-preference){.view:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+
+<header class="top pad">
+  <div class="wrap">
+    <a class="brand" href="#overview">Ben Euto</a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#projects">Projects</a><a href="#video">Video</a><a href="#blog">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ OVERVIEW ============ -->
+<section id="overview" class="view">
+  <div class="band pad"><div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Applied Human-Centered AI portfolio</h1>
+        <p class="lede">I'm Ben Euto, finishing a Master of Science at Syracuse University's School of Information Studies in December 2026. This site shows five projects and how each one helped me meet the program's four learning outcomes, written for readers who don't work in AI.</p>
+      </div>
+      <div class="facts">
+        <div><b>4</b><span>learning outcomes</span></div>
+        <div><b>5</b><span>projects</span></div>
+        <div><b>2</b><span>hackathon wins</span></div>
+      </div>
+    </div>
+    <figure class="map" style="margin:0" aria-label="Map of which projects demonstrate which learning outcomes">
+      <div class="mapgrid maph" id="maph"></div>
+      <div class="mapgrid mapv" id="mapv"></div>
+      <figcaption class="key"><span><i></i>Main focus of the project</span><span><i class="sup"></i>Also practised here</span><span>Read each coloured line left to right to see where an outcome was learned.</span></figcaption>
+    </figure>
+  </div></div>
+
+  <div class="band pad"><div class="wrap">
+    <h2>What the program sets out to teach</h2>
+    <p class="lede" style="margin:0 0 24px">The M.S. in Applied Human-Centered AI trains people to build artificial intelligence tools and to think hard about the people who use them. Syracuse lists four outcomes every graduate should reach. Each is quoted below, followed by what it means in everyday terms.</p>
+    <div class="outs" id="outs"></div>
+  </div></div>
+
+  <div class="band pad"><div class="wrap">
+    <h2>The projects at a glance</h2>
+    <div class="cards" id="cards"></div>
+  </div></div>
+
+  <div class="band pad"><div class="wrap">
+    <h2>How I achieved each outcome</h2>
+    <div class="how">
+      <div style="--c:var(--o1)"><h3>1. Building AI applications</h3><p>My clearest example is the <a href="#elg">rate case search tool</a> for Euto Law Group. I connected an AI language service to thousands of pages of government documents so a person can ask a question and get an answer that points back to its source. At the <a href="#lender">Lender Center</a> I'm preparing census data so AI systems can read it correctly, and <a href="#ezpark">EZPark</a> taught me to ship a working tool on a hard deadline.</p></div>
+      <div style="--c:var(--o2)"><h3>2. Weighing the ethics</h3><p><a href="#clearpath">Clear Path</a> handled patient health information for clinics in Kenya, so privacy and respect for people we would never meet came first. My <a href="#linklab">LinkLab research</a> asked whether AI should play any role in grief, one of the most vulnerable moments in a person's life. At the <a href="#lender">Lender Center</a>, labelling every number with its source and unit is a form of honesty built into the data itself.</p></div>
+      <div style="--c:var(--o3)"><h3>3. Understanding people and AI together</h3><p>At <a href="#linklab">LinkLab</a> I studied how AI systems shared by many users should behave and where human-AI interaction is heading. <a href="#ezpark">EZPark</a> won Best Design because it answered one question a driver actually has. <a href="#clearpath">Clear Path</a> started from how clinic staff already work, rather than from the technology.</p></div>
+      <div style="--c:var(--o4)"><h3>4. Thinking critically about AI</h3><p>The <a href="#linklab">LinkLab literature review</a> meant reading research skeptically and drawing careful conclusions. On the <a href="#elg">rate case tool</a> I built both a plain search site and an AI chatbot, then had to judge honestly which one serves attorneys better for which job. Sometimes the answer was the one without AI.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band pad"><div class="wrap">
+    <h2>Words you'll see on this site</h2>
+    <dl class="gloss">
+      <div><dt>Artificial intelligence (AI)</dt><dd>Software that does tasks we normally associate with human thinking, like reading, summarizing or answering questions.</dd></div>
+      <div><dt>Large language model (LLM)</dt><dd>The kind of AI behind tools like ChatGPT and Claude. It has learned patterns from huge amounts of text and can write and answer in plain language.</dd></div>
+      <div><dt>Natural language processing (NLP)</dt><dd>The field of teaching computers to work with human language: finding topics, comparing documents, pulling out names and dates.</dd></div>
+      <div><dt>Scraping</dt><dd>A program that visits websites and collects their documents automatically, instead of a person clicking and downloading one by one.</dd></div>
+      <div><dt>Embeddings</dt><dd>A way of turning a passage of text into a list of numbers that captures its meaning, so "rate hike" and "price increase" end up close together.</dd></div>
+      <div><dt>Retrieval-augmented generation (RAG)</dt><dd>An AI chatbot that looks up the relevant documents first and then answers from them, so its answers can be checked against a source.</dd></div>
+    </dl>
+  </div></div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="view" hidden>
+  <div class="band pad"><div class="wrap">
+    <h1>Project descriptions</h1>
+    <p class="lede">Five projects from 2025 and 2026: two hackathon wins, two internships and a research assistantship. Each one starts with the problem in plain terms, then explains what I built and what it taught me.</p>
+  </div></div>
+  <div class="pad"><div class="wrap">
+
+    <article class="proj" id="elg">
+      <div class="side">
+        <h2>Rate Case Search</h2>
+        <p class="kind">Data Science Intern, Euto Law Group · June 2026 onward</p>
+        <div class="tags"><span class="tag" style="--c:var(--o1)">1 Build</span><span class="tag" style="--c:var(--o4)">4 Critique</span><span class="tag sup" style="--c:var(--o2)">2 Ethics</span><span class="tag sup" style="--c:var(--o3)">3 People</span></div>
+        <dl><dt>Tools</dt><dd>Python, SQL, Streamlit, ChromaDB, OpenAI embeddings, GitHub Pages, Excel</dd><dt>Worked with</dt><dd>The firm's managing attorney</dd></dl>
+      </div>
+      <div class="body">
+        <h4>The problem</h4>
+        <p>When a utility company in New York wants to raise what customers pay for electricity or gas, it files a "rate case" with the state's Department of Public Service. Each case produces a mountain of paperwork: expert testimony, regulatory orders, press releases and filings from every party involved, mostly posted as PDFs across government websites. An attorney looking for one argument made three years ago might spend hours clicking through pages to find it.</p>
+        <h4>What I built</h4>
+        <p>Working with the firm's managing attorney, I built a set of tools that turns that scattered paperwork into something you can search and question:</p>
+        <div class="flow">
+          <div><b>Collect</b>A scraper downloads testimony, orders and press releases from government sites.</div>
+          <div><b>Extract</b>Text is pulled out of each PDF so a computer can read it.</div>
+          <div><b>Organize</b>A central spreadsheet, the ELG Database, tracks every document.</div>
+          <div><b>Clean</b>SQL and Python fix formats and inconsistencies so searches work.</div>
+          <div><b>Search &amp; ask</b>A search website and an AI chatbot answer questions from the documents.</div>
+        </div>
+        <p>The search site, published on GitHub Pages, lets someone type a word or phrase and see every document that contains it. The chatbot, built in Streamlit, goes a step further. It uses OpenAI embeddings to store the meaning of each passage in a ChromaDB database. When someone asks a question, it first finds the passages closest in meaning, then asks the language model to answer using only those passages. That approach is called retrieval-augmented generation.</p>
+        <h4>Why it matters</h4>
+        <p>The firm's ongoing work depends on knowing what was said, by whom and when. A tool that cuts hours of digging down to a search lets attorneys spend that time on the actual legal thinking.</p>
+        <h4>What I learned</h4>
+        <ul>
+          <li>Most of AI work is data work. The chatbot was the last and smallest piece; collecting, extracting and cleaning the documents took far more effort.</li>
+          <li>In legal work an answer is only useful if you can check it. Grounding answers in real passages from real filings matters more than a fluent reply.</li>
+          <li>The newest technology isn't always the right tool. For "find every mention of this phrase," a plain search beats a chatbot. For "summarize the positions on this issue," the chatbot helps.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj" id="clearpath">
+      <div class="side">
+        <h2>Clear Path</h2>
+        <p class="kind">CuseHacks 2025 · October 2025</p>
+        <span class="award">1st place: Best Overall / Societal Impact</span>
+        <div class="tags"><span class="tag" style="--c:var(--o2)">2 Ethics</span><span class="tag" style="--c:var(--o3)">3 People</span></div>
+        <dl><dt>Tools</dt><dd>TypeScript, mobile app development</dd><dt>Format</dt><dd>Team hackathon project</dd></dl>
+      </div>
+      <div class="body">
+        <h4>The problem</h4>
+        <p>At eye clinics in Kenya, patient screening records are often kept on paper. Some patients travel up to seven days to reach care. When a paper record is lost or stuck at another clinic, a patient's history goes with it, and the chain of care for conditions that are preventable or treatable can break.</p>
+        <h4>What we built</h4>
+        <p>Mobile phones are widespread even where clinics have few other resources, so our team built a mobile app in TypeScript that lets clinic staff collect and manage patient screening data on a phone. The aim was to replace the paper system so screening is faster, patients get to treatment sooner, and their records follow them from visit to visit.</p>
+        <h4>Why it matters</h4>
+        <p>The idea has the potential to help thousands of patients with eye conditions that don't have to cost them their sight. The judges recognized it for both overall quality and societal impact.</p>
+        <h4>What I learned</h4>
+        <ul>
+          <li>Health information is among the most sensitive data there is. Questions about who can see a record, and how it is protected, have to be answered at the start, not added later.</li>
+          <li>Designing for people you have never met calls for humility. We had to question our own assumptions about clinics, connectivity and daily routines.</li>
+          <li>The best technology choice was the device people already carry, not the most advanced one.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj" id="linklab">
+      <div class="side">
+        <h2>LinkLab research</h2>
+        <p class="kind">Research Assistant, LinkLab · June to August 2026</p>
+        <div class="tags"><span class="tag" style="--c:var(--o2)">2 Ethics</span><span class="tag" style="--c:var(--o3)">3 People</span><span class="tag" style="--c:var(--o4)">4 Critique</span></div>
+        <dl><dt>Methods</dt><dd>Literature review, research synthesis</dd><dt>Worked with</dt><dd>Faculty researchers</dd></dl>
+      </div>
+      <div class="body">
+        <h4>The question</h4>
+        <p>The project focused on multi-tenant LLM systems: a single AI system shared by many different users or organizations at once. Each "tenant" needs its own space, its own rules and its own privacy, even though they all run on the same underlying model. That raises hard questions about how people should experience and trust such a system.</p>
+        <h4>What I did</h4>
+        <p>I carried out a literature review and research on where human-AI interaction is heading. Working with faculty, I used published research papers to draw conclusions about one especially delicate use: how generative AI might help people dealing with grief and bereavement.</p>
+        <h4>Why it matters</h4>
+        <p>People already turn to AI chatbots during hard moments. Understanding what helps, what could cause harm, and what boundaries a system should keep is important before these tools become common in such personal situations.</p>
+        <h4>What I learned</h4>
+        <ul>
+          <li>How to read research critically: what a study actually shows, what it doesn't, and where the evidence is still thin.</li>
+          <li>With vulnerable users, the question is not only "can AI do this?" but "should it, and how do we keep a person in control?"</li>
+          <li>Design choices that seem technical, like how a shared system separates its users, shape how safe and trustworthy it feels.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj" id="lender">
+      <div class="side">
+        <h2>AI-ready census data</h2>
+        <p class="kind">Data and AI Intern, Syracuse University Lender Center · July 2026 to present</p>
+        <div class="tags"><span class="tag" style="--c:var(--o2)">2 Ethics</span><span class="tag sup" style="--c:var(--o1)">1 Build</span><span class="tag sup" style="--c:var(--o3)">3 People</span></div>
+        <dl><dt>Tools</dt><dd>Excel, Python, data documentation</dd><dt>Data</dt><dd>Census data for the Syracuse area</dd></dl>
+      </div>
+      <div class="body">
+        <h4>The problem</h4>
+        <p>The center holds spreadsheets and datasets of census information about the Syracuse area. A person who knows the data can read them. An AI system can't: a column with a short code for a heading gives no clue whether it means dollars or percent, which year it covers, or where the numbers came from. Ask an AI about that column and it may guess, and confidently give a wrong answer.</p>
+        <h4>What I'm doing</h4>
+        <ul>
+          <li>Restructuring existing spreadsheets and datasets so they can be used with LLM systems in future work.</li>
+          <li>Adding labels written for both people and the AI that describe what each piece of data contains, its unit of measurement and its source.</li>
+        </ul>
+        <h4>Why it matters</h4>
+        <p>Census data describes real neighborhoods and the people who live in them. If an AI misreads it, the mistakes can end up in reports and decisions about those communities. Clear labels make the AI more accurate and make its answers easier for people to check.</p>
+        <h4>What I'm learning</h4>
+        <ul>
+          <li>Responsible AI starts before the AI: honest, well-documented data is the foundation.</li>
+          <li>Writing one description that works for both a human reader and a machine reader is a design problem in its own right.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj" id="ezpark">
+      <div class="side">
+        <h2>EZPark</h2>
+        <p class="kind">CuseHacks 2026 · September 2026</p>
+        <span class="award">1st place: Best Overall &amp; Best Design</span>
+        <div class="tags"><span class="tag" style="--c:var(--o3)">3 People</span><span class="tag sup" style="--c:var(--o1)">1 Build</span></div>
+        <dl><dt>Tools</dt><dd>Python, GitHub, interactive mapping</dd><dt>Format</dt><dd>Team hackathon project</dd></dl>
+      </div>
+      <div class="body">
+        <h4>The problem</h4>
+        <p>Anyone who has driven onto Syracuse University's campus knows the routine: circling lots, unsure which ones your parking permit allows. The information exists on the university's parking website, but not in a form you can use from behind the wheel.</p>
+        <h4>What we built</h4>
+        <p>EZPark is a website built with Python and GitHub that helps people on campus find parking. It uses data from the university's parking website to locate lots and garages, then shows them on an interactive map alongside the user's own location. Each lot and garage is color-coded by permit availability, so a driver can see at a glance where they're allowed to park.</p>
+        <h4>Why it matters</h4>
+        <p>It takes information that already existed and puts it in the shape people need at the moment they need it. That is a big part of what "human-centered" means, and it's why the judges awarded it Best Design as well as Best Overall.</p>
+        <h4>What I learned</h4>
+        <ul>
+          <li>Good design starts with the one question a user is actually asking, here "where can I park, right now?", and answers it with as little effort as possible.</li>
+          <li>Color, layout and location do as much work as the code underneath.</li>
+          <li>Shipping a working product in a weekend means deciding quickly what to leave out.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div></div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section id="video" class="view" hidden>
+  <div class="band pad"><div class="wrap">
+    <h1>Recorded video presentation</h1>
+    <p class="lede" style="margin-bottom:28px">My overall thoughts on the program and what I learned in it, in just under two minutes.</p>
+    <video class="player" controls playsinline preload="metadata" poster="reflection-poster.jpg" src="reflection.mp4">Your browser can't play this video. <a href="reflection.mp4">Download it instead.</a></video>
+  </div></div>
+</section>
+
+<!-- ============ BLOG ============ -->
+<section id="blog" class="view" hidden>
+  <div class="band pad"><div class="wrap">
+    <h1 style="max-width:24ch">Reflecting on My Time in the Applied Human-Centered AI Program</h1>
+    <p class="meta">December 3, 2026 · Ben Euto · about 12 minutes to read</p>
+    <div class="post">
+      <aside class="toc"><b>In this post</b><ol>
+        <li><a href="#b-1">Where I started</a></li>
+        <li><a href="#b-2">What I expected to learn</a></li>
+        <li><a href="#b-3">What I learned: the four learning outcomes</a></li>
+        <li><a href="#b-4">Three projects that shaped my education</a></li>
+        <li><a href="#b-5">Learning outside the classroom</a></li>
+        <li><a href="#b-6">My favorite class: IST 692 Responsible AI</a></li>
+        <li><a href="#b-7">The best part, and the biggest surprises</a></li>
+        <li><a href="#b-8">Looking ahead</a></li>
+      </ol></aside>
+      <article id="post">
+        <h2 id="b-1">Where I started</h2>
+        <p>This December, I graduate from Syracuse University's iSchool with a Master of Science in Applied Human-Centered Artificial Intelligence. It caps off a run at Syracuse that began with my undergraduate degree in Information Management and Technology, which I finished summa cum laude in May 2025 with concentrations in data analytics and cybersecurity and a minor in communications from the Newhouse School.</p>
+        <p>Going straight from one degree into the next meant I never really left campus, but the work changed a lot. As an undergrad, I spent most of my time with data: cleaning it, organizing it and making it useful. In the master's program, I learned to build systems that act on that data, from chatbots to search tools, and to ask harder questions about whether those systems should be trusted.</p>
+        <p>In this post, I look back on what I expected going in, what I actually learned, the projects and internships that shaped me, my favorite class, and the parts of the program that surprised me most. If you're thinking about the program yourself, I hope it gives you an honest picture of what it can look like.</p>
+        <h2 id="b-2">What I expected to learn</h2>
+        <p>I chose the Data Science track because it felt like a natural next step. My undergraduate concentration was in data analytics, so I already knew my way around SQL, Excel, Power BI and the basics of Python and R. I had also spent a summer at New York State Electric &amp; Gas cleaning utility data with SQL and automating data entry with VBA, so I knew how much real data work happens before any analysis starts.</p>
+        <p>Going in, I expected the program to be mostly technical. I pictured learning how to train models, call APIs and build applications: basically a more advanced version of what I had done as an undergrad, with AI layered on top. I expected to come out a stronger programmer, and I did.</p>
+        <p>What I didn't fully expect was how much of the program would be about people. The words "human-centered" are right there in the program's name, but I assumed they were mostly a label. I thought ethics and human-AI interaction would be a side topic next to the "real" work of building things. That turned out to be one of the biggest misconceptions I brought with me, and I'll come back to it later.</p>
+        <p>I also expected the material to feel stable, like a set of tools I'd learn once and use for years. AI moves much faster than that. New models and tools came out constantly while I was in the program, and I wouldn't be surprised if some of what I learned is outdated within a year. That pushed me to focus less on memorizing any one library and more on understanding how these systems work underneath, which is what the program is really built to teach.</p>
+        <h2 id="b-3">What I learned: the four learning outcomes</h2>
+        <p>The program is built around four learning outcomes. Looking back, I reached each one through a mix of coursework and hands-on work outside the classroom.</p>
+        <h3>1. Developing robust AI applications with deep learning libraries and APIs</h3>
+        <p>Put simply, this outcome means being able to build applications powered by AI. My deep learning coursework taught me how neural networks are structured and trained, and I was surprised by how many basic data science ideas carry over into how they work. In my NLP, Text Mining and Generative AI courses, I worked with language models and built chatbots, mostly in Python. By the end, Python had gone from a language I knew to one of my strongest.</p>
+        <p>The real test came at Euto Law Group, where I built a retrieval-augmented generation (RAG) chatbot in Streamlit. It uses OpenAI embeddings and a ChromaDB vector database to answer questions from regulatory documents. Building a chatbot for class and building one that attorneys rely on are very different things. A robust application depends as much on clean data, reliable retrieval and careful testing as it does on the model.</p>
+        <h3>2. Describing the ethical considerations of AI applications</h3>
+        <p>This outcome asks me to think about how AI affects people, industries, the workforce and the environment. Responsible AI was where this came together for me (more on that class below). It taught me to think about fairness, transparency and privacy at every stage of development, not as a box to check at the end.</p>
+        <p>I saw this in my own projects. In the Euto Law Group chatbot, I made sure answers link back to their source documents, because an unsupported answer in legal work could mislead an attorney. At the Lender Center, I label census data so that LLMs don't misread figures about real communities. With Clear Path, my team had to think about protecting patient health data and building responsibly for clinics with limited resources.</p>
+        <h3>3. Articulating the complexities of human-AI interaction</h3>
+        <p>This outcome is about figuring out how people and AI can work together, so that AI makes people's work better instead of replacing it. Dynamics of Human-AI Interaction showed me that an AI system succeeds only when people understand it and trust it the right amount. With too little trust, nobody uses it. With too much, people stop checking its work.</p>
+        <p>That idea shaped how I designed tools. At Euto Law Group, I built the search tool around how attorneys actually look for information. At the Lender Center, I write data labels meant for both human readers and AI systems. With EZPark, our team designed around what drivers need to know in the moment, which earned us the Best Design award.</p>
+        <h3>4. Reflecting on and critically assessing AI applications</h3>
+        <p>The last outcome builds on the third but puts more weight on my own judgment. The question is not just whether an AI application can be built, but whether it should be, and whether it actually works for the people it serves. My research at LinkLab, where I studied how generative AI might help people dealing with grief and loss, made this very real. It's a setting where a poorly designed system could do real harm.</p>
+        <p>My hackathon projects pushed me the same way. With EZPark, we had to ask how far an app can be trusted when it depends on public data that may be incomplete or out of date. With Clear Path, we had to ask whether a mobile app truly fit the conditions at eye clinics in Kenya. Asking those questions early made both projects better.</p>
+        <h2 id="b-4">Three projects that shaped my education</h2>
+        <h3>Rate case search tool and chatbot (Euto Law Group)</h3>
+        <p>New York Department of Public Service rate case records, including testimony, regulatory orders, filings and press releases, are scattered across government websites and slow to search by hand. During my internship at Euto Law Group, I worked with the managing attorney to define what the firm needed, then built the full pipeline myself. I wrote Python scrapers to collect the documents and extract their text, cleaned and reformatted the data with SQL, and tracked everything in a central Excel database. On top of that, I built a search site on GitHub Pages and the RAG chatbot described above.</p>
+        <p><strong>What it taught me:</strong> collecting data is the easy part. Until the documents were cleaned and standardized, AI search didn't return useful results. Once they were, attorneys could find relevant testimony and orders across many cases in one place instead of searching docket by docket. It was the first time I owned a project from the first conversation with a user to a working tool, and it showed me how much of AI engineering is really data engineering.</p>
+        <h3>EZPark (CuseHacks 2026)</h3>
+        <p>Anyone who has driven to Syracuse's campus knows parking can be a headache. At CuseHacks 2026, my team built EZPark, a website with an interactive map that shows your location and color-codes campus lots and garages by permit type. I built the interface and wired in the parking garage data and APIs, including the map API. We won first place for Best Overall and Best Design.</p>
+        <p><strong>What it taught me:</strong> the right question isn't always the obvious one. We realized that what decides where you can park is your permit, not how close a lot is. Building around that insight, instead of a simple "nearest lot" feature, is what made the app useful. It also taught me how to build something polished with a team under a tight deadline.</p>
+        <h3>Clear Path (CuseHacks 2025)</h3>
+        <p>A year earlier, at CuseHacks 2025, my team built Clear Path, a TypeScript mobile app to replace a paper-based patient screening system at eye clinics in Kenya, where some patients travel up to seven days for care. I helped build the front end, including the interface and layout, and helped decide what information the app should prompt clinic staff to enter. We won first place for Best Overall and Societal Impact.</p>
+        <p><strong>What it taught me:</strong> technology only matters if it fits the setting. Paper records make it hard to follow a patient from screening through treatment and follow-up. A phone-based app made sense because phones are widely available even where other resources are scarce. Designing for people working in difficult conditions made me think carefully about every screen and every field we asked them to fill in.</p>
+        <h2 id="b-5">Learning outside the classroom</h2>
+        <p>Some of my most important learning happened outside the classroom. Besides Euto Law Group, I held two other positions during the program.</p>
+        <p>From June to August 2026, I was a research assistant at LinkLab on a project focused on multi-tenant LLM systems. I reviewed research on the future of human-AI interaction and worked with faculty to draw conclusions about how generative AI could help people with grief and bereavement. Research was a different kind of work than building. Instead of asking "does this work?", I spent my time asking "what does the evidence say, and what are we missing?" That sharpened the critical thinking behind the fourth learning outcome.</p>
+        <p>Since July 2026, I have been a Data and AI Intern at the Syracuse University Lender Center. I rework spreadsheets and datasets of Syracuse-area census data so they can be used with LLM systems in future projects. That includes adding labels, for both people and the LLM, that describe each dataset's content, units of measurement and source. This role made one lesson very concrete: an AI system is only as good as the data and context you give it. A clear label written today can prevent a wrong answer a year from now.</p>
+        <p>These roles built on experience I had before the program. As an undergrad, I spent two years as an IT intern at the D'Aniello Institute for Veteran and Military Families, where I supported more than 100 staff and managed the institute's IT assets. I also spent a summer at New York State Electric &amp; Gas cleaning data on distributed energy resource interconnections. That utility work turned out to connect directly to my Euto Law Group project, since both dealt with messy records from New York's utility sector.</p>
+        <h2 id="b-6">My favorite class: IST 692 Responsible AI</h2>
+        <p>My favorite class in the program was IST 692: Responsible AI, taught by Professor Preeti Jagadev. It changed how I think about everything else I built.</p>
+        <p>Before this class, I mostly judged an AI system by whether it worked. Did the chatbot answer the question? Did the model hit its accuracy target? Responsible AI taught me that "it works" is only the starting point. A system can perform well on average and still fail certain groups of people, expose private data, or make decisions nobody can explain.</p>
+        <p>The class gave me a clearer way to think through the ethical concerns around AI:</p>
+        <ul>
+        <li><strong>Bias and fairness.</strong> AI systems learn from data, and data reflects the world it came from, including its inequalities. A model trained on biased data can repeat that bias, or even amplify it, at scale.</li>
+        <li><strong>Transparency.</strong> People deserve to know when AI is involved in a decision and, ideally, why it reached the answer it did. A system nobody can explain is hard to trust and harder to fix.</li>
+        <li><strong>Privacy.</strong> AI applications often depend on personal data. Collecting, storing and using that data responsibly is part of building the system, not an afterthought.</li>
+        <li><strong>Accountability.</strong> When an AI system gets something wrong, someone has to be responsible. "The algorithm did it" isn't an answer.</li>
+        <li><strong>Wider effects.</strong> AI also changes jobs and whole industries, and it has an environmental cost, given how much energy it takes to train and run large models.</li>
+        </ul>
+        <p>What made the class stick was how directly it connected to my own work. In the Euto Law Group chatbot, transparency stopped being an abstract principle and became the reason every answer links back to its source document. Privacy was front of mind when my Clear Path team handled patient screening data. And when I label census data at the Lender Center, I think about the communities behind those numbers.</p>
+        <p>I also appreciated that the class didn't treat ethics as a reason to avoid AI. It treated ethics as part of doing the job well. The message I took away is that responsible AI is better AI: more trustworthy, more useful, and more likely to actually help the people it's built for. That's the mindset I want to bring to every project from here on.</p>
+        <h2 id="b-7">The best part, and the biggest surprises</h2>
+        <p>The best part of the program was getting to use what I learned right away instead of waiting until graduation. Over a few months in 2026, I built a RAG chatbot for a law firm, prepared data for LLMs at the Lender Center, did research at LinkLab and competed at CuseHacks. Each of those experiences made my classes feel more real, and my classes made me better at each of them. Winning first place at CuseHacks for the second year in a row, with EZPark, is a highlight I won't forget.</p>
+        <p>A few surprises stand out.</p>
+        <p><strong>How human the program really is.</strong> As I mentioned earlier, I went in thinking "human-centered" was mostly a label. It's actually the core of the program. Some of the hardest questions I faced weren't about code at all. They were about who a system is for, how they'll use it, and what happens when it's wrong.</p>
+        <p><strong>How much I grew as a programmer.</strong> I came in with Python, R and SQL from undergrad, but I didn't expect Python to become one of my strongest languages. Chatbots, text mining and NLP projects all ran through Python, and by the end I was comfortable building full applications with it.</p>
+        <p><strong>How much data work is still the job.</strong> I assumed AI would make the messy data work from my undergrad days less important. The opposite happened. Whether I was scraping rate case documents or labeling census tables, clean, well-documented data was what made the AI useful.</p>
+        <p><strong>How fast everything moves.</strong> AI companies are growing at an incredible pace, and new models and tools seemed to come out every few weeks. Keeping up was a challenge, but it also showed me why the program focuses on fundamentals. The tools will change; the way you think about building them is what lasts.</p>
+        <h2 id="b-8">Looking ahead</h2>
+        <p>This program gave me more than a set of technical skills. It changed how I think about the way AI systems are built and managed, what they're capable of, what risks they carry, and how those risks can be reduced.</p>
+        <p>The biggest lesson I'm taking with me is that the fundamentals are what last. With all the money and attention flowing into AI, I wouldn't be surprised if some of the specific tools I learned are outdated within a year. But every new advance starts from the same place: data, models, and the people who use them. What matters is what you do with those basics and how you adapt as the field changes. This program pushed me to turn those fundamentals into something bigger than myself, whether that's a tool that makes regulatory records easy to search, an app that helps patients stay in care, or a dataset that helps an AI give an accurate answer about a community.</p>
+        <p>As I finish the program and start the next stage of my career, I want to keep building AI that is technically sound, ethically grounded and centered on the people who use it. I'm grateful to my professors, my teammates and everyone I worked with along the way. If you're considering this program, my advice is simple: take every chance to build something real, and never stop asking who it's for.</p>
+      </article>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="pad">
+  <div class="wrap">
+    <div><div class="nm">Benjamin Euto</div><p>M.S. Applied Human-Centered AI, Syracuse University iSchool, December 2026</p></div>
+    <div><p>Email: <a href="mailto:beneutonitro@gmail.com">beneutonitro@gmail.com</a></p><p>LinkedIn: <a href="https://www.linkedin.com/in/ben-euto/">in/ben-euto</a> · GitHub: <a href="https://github.com/bene01-git">bene01-git</a></p></div>
+  </div>
+</footer>
+
+<script>
+{
+const O=[
+ {n:1,c:'--o1',s:'Build',t:'Build AI applications',q:'Develop robust AI applications by harnessing deep learning libraries and APIs.',p:'Build real, working AI tools out of the same building blocks the industry uses, and make them sturdy enough for everyday use, not just a demo.'},
+ {n:2,c:'--o2',s:'Ethics',t:'Weigh the ethics',q:'Describe potential ethical considerations that might arise when developing AI applications.',p:'Spot where an AI tool could cause harm, such as privacy risks, unfairness or misleading answers, and plan around it before it reaches people.'},
+ {n:3,c:'--o3',s:'People',t:'Understand people and AI together',q:'Articulate the complexities of human-AI interaction to improve human-AI collaboration.',p:'Understand how people actually use and trust AI, and design tools so the person and the AI do better together than either would alone.'},
+ {n:4,c:'--o4',s:'Critique',t:'Think critically about AI',q:'Reflect upon and critically assess existing and potential AI applications.',p:'Look honestly at any AI tool, including my own, and ask whether it works, who it works for, and whether AI is the right answer at all.'}];
+// m: 2 = main focus, 1 = also practised
+const P=[
+ {id:'clearpath',n:'Clear Path',y:'Oct 2025',w:'CuseHacks 2025 winner',d:'A mobile app to replace paper patient records at eye clinics in Kenya.',m:[0,2,2,0]},
+ {id:'linklab',n:'LinkLab research',y:'Summer 2026',w:'Research assistant',d:'Research on AI systems shared by many users, and whether AI can help people through grief.',m:[0,2,2,2]},
+ {id:'elg',n:'Rate Case Search',y:'Summer 2026',w:'Euto Law Group internship',d:'Tools that collect thousands of pages of utility filings and let attorneys search them or ask an AI.',m:[2,1,1,2]},
+ {id:'lender',n:'AI-ready census data',y:'Jul 2026 on',w:'Lender Center internship',d:'Labeling Syracuse census data so AI systems read it correctly and people can check the answers.',m:[1,2,1,0]},
+ {id:'ezpark',n:'EZPark',y:'Sep 2026',w:'CuseHacks 2026 winner',d:'An interactive campus map showing drivers where their parking permit lets them park.',m:[1,0,2,0]}];
+const dot=v=>v?`<span class="dot${v===1?' sup':''}"></span>`:'';
+const tip=(p,o)=>p.m[O.indexOf(o)]===2?'main focus':'also practised';
+const mh=document.getElementById('maph');
+mh.style.gridTemplateColumns=`minmax(150px,1.25fr) repeat(${P.length},minmax(0,1fr))`;
+mh.innerHTML='<div></div>'+P.map(p=>`<div class="h"><a href="#${p.id}">${p.n}</a><small>${p.y}</small></div>`).join('')+
+ O.map((o,i)=>`<div class="lab"><span class="num" style="background:var(${o.c})">${o.n}</span>${o.t}</div>`+
+  P.map(p=>`<div class="cell" style="--c:var(${o.c})" title="${p.n}: ${p.m[i]?tip(p,o):'not a focus'}">${dot(p.m[i])}</div>`).join('')).join('');
+const mv=document.getElementById('mapv');
+mv.style.gridTemplateColumns=`minmax(0,1.6fr) repeat(${O.length},minmax(0,1fr))`;
+mv.innerHTML='<div></div>'+O.map(o=>`<div class="h"><span class="num" style="background:var(${o.c})">${o.n}</span><small>${o.s}</small></div>`).join('')+
+ P.map(p=>`<a class="plab" href="#${p.id}" style="text-decoration:none">${p.n}<small>${p.y}</small></a>`+O.map((o,i)=>`<div class="cell" style="--c:var(${o.c})">${dot(p.m[i])}</div>`).join('')).join('');
+document.getElementById('outs').innerHTML=O.map(o=>`<div class="out" style="--c:var(${o.c})"><div class="big">${o.n}</div><div><h3>${o.t}</h3><q>Official wording: “${o.q}”</q><p style="margin:0">${o.p}</p></div></div>`).join('');
+document.getElementById('cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><span class="when">${p.w} · ${p.y}</span><h3 style="margin:0">${p.n}</h3><p>${p.d}</p><div class="tags">${O.map((o,i)=>p.m[i]?`<span class="tag${p.m[i]===1?' sup':''}" style="--c:var(${o.c})">${o.n} ${o.s}</span>`:'').join('')}</div></a>`).join('');
+// router
+const views=['overview','projects','video','blog'];
+const route=()=>{
+  const h=(location.hash||'#overview').slice(1);
+  let v=views.includes(h)?h:null,el=null;
+  if(!v){el=document.getElementById(h);const sec=el&&el.closest('.view');v=sec?sec.id:'overview';}
+  views.forEach(id=>document.getElementById(id).hidden=id!==v);
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(el&&!views.includes(h))requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));else window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);route();
+}
+</script>
